@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scidiscovery"
+version = "1.0.0"
+description = "Autonomous multimodal scientific discovery agent (LangGraph + Gemini + RAG + Docker sandbox)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []  # see requirements.txt (pinned)
+
+[project.scripts]
+scidiscovery = "scidiscovery.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scidiscovery*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live' -p no:cacheprovider"
+markers = ["live: tests that call real external services (arXiv, PubMed, Gemini, Docker)"]
+filterwarnings = ["ignore::DeprecationWarning"]
